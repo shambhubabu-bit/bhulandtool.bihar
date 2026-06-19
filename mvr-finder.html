@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bihar Land MVR Calculator | eBhulekh Services</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f3f7ff;
+    padding:12px;
+    transition:.3s;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    background:#fff;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+/* Header */
+
+.header{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.header h1{
+    color:#2563eb;
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.header p{
+    color:#6b7280;
+    font-size:15px;
+}
+
+/* Top Buttons */
+
+.top-buttons{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+}
+
+.top-buttons button{
+    flex:1;
+    min-width:150px;
+    padding:13px;
+    border:none;
+    border-radius:10px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.top-buttons button:hover{
+    transform:translateY(-2px);
+}
+
+.home-btn{
+    background:#2563eb;
+    color:white;
+}
+
+.dark-btn{
+    background:#111827;
+    color:white;
+}
+
+/* Notice */
+
+.notice-box{
+    background:linear-gradient(135deg,#eff6ff,#ffffff);
+    border:1px solid #bfdbfe;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 4px 12px rgba(37,99,235,.1);
+}
+
+.notice-box h3{
+    color:#1d4ed8;
+    margin-bottom:15px;
+    font-size:20px;
+}
+
+.notice-box ul{
+    list-style:none;
+}
+
+.notice-box li{
+    padding:10px 0;
+    border-bottom:1px solid #e5e7eb;
+    font-size:15px;
+    line-height:1.7;
+    color:#374151;
+}
+
+.notice-box li:last-child{
+    border-bottom:none;
+}
+
+.notice-note{
+    margin-top:15px;
+    padding:12px;
+    background:#fef2f2;
+    border-radius:10px;
+    color:#b91c1c;
+    font-size:14px;
+}
+
+/* Form */
+
+.form-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    font-weight:600;
+    margin-bottom:8px;
+    color:#374151;
+}
+
+select,
+input{
+    width:100%;
+    padding:13px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:16px;
+    outline:none;
+    transition:.3s;
+}
+
+select:focus,
+input:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+
+/* Calculate Button */
+
+.calculate-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#059669;
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+    margin-top:10px;
+}
+
+.calculate-btn:hover{
+    background:#047857;
+}
+
+/* Result */
+
+.result-card{
+    margin-top:20px;
+    padding:25px;
+    border-radius:15px;
+    background:#f9fafb;
+    text-align:center;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+.result-placeholder{
+    color:#6b7280;
+    font-size:16px;
+}
+
+.result-badge{
+    display:inline-block;
+    background:#dbeafe;
+    color:#1d4ed8;
+    padding:8px 15px;
+    border-radius:20px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.result-value{
+    font-size:20px;
+    font-weight:600;
+    margin:10px 0;
+}
+
+.result-answer{
+    font-size:32px;
+    color:#059669;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+/* Dark Mode */
+
+.dark-mode{
+    background:#111827;
+}
+
+.dark-mode .container{
+    background:#1f2937;
+    color:white;
+}
+
+.dark-mode label{
+    color:white;
+}
+
+.dark-mode select,
+.dark-mode input{
+    background:#374151;
+    color:white;
+    border-color:#4b5563;
+}
+
+.dark-mode .notice-box{
+    background:#374151;
+    border-color:#4b5563;
+}
+
+.dark-mode .notice-box li{
+    color:#f3f4f6;
+}
+
+.dark-mode .result-card{
+    background:#374151;
+}
+
+.dark-mode .result-placeholder{
+    color:#f3f4f6;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    .container{
+        padding:15px;
+    }
+
+    .header h1{
+        font-size:24px;
+    }
+
+    .top-buttons{
+        flex-direction:column;
+    }
+
+    .top-buttons button{
+        width:100%;
+    }
+
+    .notice-box li{
+        font-size:14px;
+    }
+
+    .result-answer{
+        font-size:26px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <div class="header">
+
+        <h1>🏛️ Bihar Land MVR Calculator</h1>
+
+        <p>
+            बिहार भूमि MVR (Minimum Value Register) कैलकुलेटर
+        </p>
+
+    </div>
+
+    <!-- Top Buttons -->
+
+    <div class="top-buttons">
+
+        <button class="home-btn"
+        onclick="window.location.href='index.html'">
+
+            🏠 Home
+
+        </button>
+
+        <button class="home-btn"
+        onclick="window.location.href='land-calculator.html'">
+
+            📐 Land Calculator
+
+        </button>
+
+        <button class="dark-btn"
+        onclick="toggleDarkMode()">
+
+            🌙 Dark Mode
+
+        </button>
+
+    </div>
+
+    <!-- Notice -->
+
+    <div class="notice-box">
+
+        <h3>📢 इस टूल से आप क्या कर सकते हैं?</h3>
+
+        <ul>
+
+            <li>✅ बिहार MVR Rate के आधार पर भूमि मूल्य की गणना।</li>
+
+            <li>✅ जिला, निबंधन कार्यालय, सर्किल एवं थाना चयन।</li>
+
+            <li>✅ भूमि के प्रकार के अनुसार MVR Rate प्राप्त करें।</li>
+
+            <li>✅ Decimal में भूमि क्षेत्र दर्ज करके कुल MVR मूल्य निकालें।</li>
+
+            <li>✅ मोबाइल एवं डेस्कटॉप दोनों के लिए Responsive Design।</li>
+
+        </ul>
+
+        <div class="notice-note">
+
+            ⚠️ नोट: वर्तमान में Sample Bihar MVR Data का उपयोग किया गया है। बाद में Full Bihar Database जोड़ा जा सकता है।
+
+        </div>
+
+    </div>
+
+    <!-- MVR Calculator Form -->
+
+    <div class="form-group">
+
+        <label>जिला (District)</label>
+
+        <select id="district">
+
+            <option value="">जिला चुनें</option>
+
+        </select>
+
+    </div>
+
+    <div class="form-group">
+
+        <label>निबंधन कार्यालय (Registration Office)</label>
+
+        <select id="office">
+
+            <option value="">कार्यालय चुनें</option>
+
+        </select>
+
+    </div>
+
+    <div class="form-group">
+
+        <label>सर्किल (Circle)</label>
+
+        <select id="circle">
+
+            <option value="">सर्किल चुनें</option>
+
+        </select>
+
+    </div>
+
+    <div class="form-group">
+
+        <label>थाना (Thana)</label>
+
+        <select id="thana">
+
+            <option value="">थाना चुनें</option>
+
+        </select>
+
+    </div>
+
+    <div class="form-group">
+
+        <label>भूमि का प्रकार (Land Type)</label>
+
+        <select id="landType">
+
+            <option value="">भूमि प्रकार चुनें</option>
+
+        </select>
+
+    </div>
+
+    <div class="form-group">
+
+        <label>MVR Rate (₹ प्रति Decimal)</label>
+
+        <input
+        type="number"
+        id="mvrRate"
+        placeholder="Auto Filled"
+        readonly>
+
+    </div>
+
+    <div class="form-group">
+
+        <label>भूमि क्षेत्र (Decimal)</label>
+
+        <input
+        type="number"
+        id="decimal"
+        placeholder="उदाहरण: 5">
+
+    </div>
+
+    <button class="calculate-btn"
+    onclick="calculateMVR()">
+
+        🧮 MVR Calculate
+
+    </button>
+
+    <div class="result-card" id="result">
+
+        <div class="result-placeholder">
+
+            परिणाम यहाँ दिखाई देगा
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Part 3 में JavaScript आएगा -->
+
+<script>
+
+
+/* ===== Sample Bihar MVR Data ===== */
+
+const mvrData = {
+
+    "Patna": {
+
+        "Patna Sadar": {
+
+            "Patna": {
+
+                "Kotwali": {
+
+                    "Residential": 500000,
+                    "Commercial": 800000,
+                    "Agricultural": 300000
+
+                }
+
+            }
+
+        }
+
+    },
+
+    "Muzaffarpur": {
+
+        "Muzaffarpur Sadar": {
+
+            "Musahari": {
+
+                "Town": {
+
+                    "Residential": 400000,
+                    "Commercial": 700000,
+                    "Agricultural": 250000
+
+                }
+
+            }
+
+        }
+
+    },
+
+    "Gaya": {
+
+        "Gaya Sadar": {
+
+            "Gaya": {
+
+                "Civil Lines": {
+
+                    "Residential": 450000,
+                    "Commercial": 750000,
+                    "Agricultural": 280000
+
+                }
+
+            }
+
+        }
+
+    }
+
+};
+
+
+/* ===== Populate District ===== */
+
+window.onload = function(){
+
+    let district = document.getElementById("district");
+
+    Object.keys(mvrData).forEach(d => {
+
+        district.innerHTML +=
+        `<option value="${d}">${d}</option>`;
+
+    });
+
+};
+
+
+/* ===== District Change ===== */
+
+document.getElementById("district")
+.addEventListener("change", function(){
+
+    resetDropdowns();
+
+    let district = this.value;
+
+    let office = document.getElementById("office");
+
+    office.innerHTML =
+    '<option value="">कार्यालय चुनें</option>';
+
+    if(district){
+
+        Object.keys(mvrData[district])
+        .forEach(o=>{
+
+            office.innerHTML +=
+            `<option value="${o}">${o}</option>`;
+
+        });
+
+    }
+
+});
+
+
+/* ===== Office Change ===== */
+
+document.getElementById("office")
+.addEventListener("change", function(){
+
+    document.getElementById("circle").innerHTML =
+    '<option value="">सर्किल चुनें</option>';
+
+    document.getElementById("thana").innerHTML =
+    '<option value="">थाना चुनें</option>';
+
+    document.getElementById("landType").innerHTML =
+    '<option value="">भूमि प्रकार चुनें</option>';
+
+    let district =
+    document.getElementById("district").value;
+
+    let office = this.value;
+
+    if(office){
+
+        Object.keys(mvrData[district][office])
+        .forEach(c=>{
+
+            circle.innerHTML +=
+            `<option value="${c}">${c}</option>`;
+
+        });
+
+    }
+
+});
+
+
+/* ===== Circle Change ===== */
+
+document.getElementById("circle")
+.addEventListener("change", function(){
+
+    document.getElementById("thana").innerHTML =
+    '<option value="">थाना चुनें</option>';
+
+    document.getElementById("landType").innerHTML =
+    '<option value="">भूमि प्रकार चुनें</option>';
+
+    let district =
+    document.getElementById("district").value;
+
+    let office =
+    document.getElementById("office").value;
+
+    let circle = this.value;
+
+    if(circle){
+
+        Object.keys(
+        mvrData[district][office][circle])
+
+        .forEach(t=>{
+
+            thana.innerHTML +=
+            `<option value="${t}">${t}</option>`;
+
+        });
+
+    }
+
+});
+
+
+/* ===== Thana Change ===== */
+
+document.getElementById("thana")
+.addEventListener("change", function(){
+
+    document.getElementById("landType").innerHTML =
+    '<option value="">भूमि प्रकार चुनें</option>';
+
+    let district =
+    districtEl.value;
+
+    let office =
+    officeEl.value;
+
+    let circle =
+    circleEl.value;
+
+    let thana =
+    this.value;
+
+    if(thana){
+
+        Object.keys(
+        mvrData[district]
+        [office]
+        [circle]
+        [thana]
+
+        ).forEach(type=>{
+
+            landType.innerHTML +=
+            `<option value="${type}">
+            ${type}
+            </option>`;
+
+        });
+
+    }
+
+});
+
+
+/* ===== Land Type Change ===== */
+
+document.getElementById("landType")
+.addEventListener("change", function(){
+
+    let district =
+    document.getElementById("district").value;
+
+    let office =
+    document.getElementById("office").value;
+
+    let circle =
+    document.getElementById("circle").value;
+
+    let thana =
+    document.getElementById("thana").value;
+
+    let type =
+    this.value;
+
+    if(type){
+
+        document.getElementById("mvrRate").value =
+        mvrData[district]
+        [office]
+        [circle]
+        [thana]
+        [type];
+
+    }
+
+});
+
+
+/* ===== Calculate ===== */
+
+function calculateMVR(){
+
+    let rate = parseFloat(
+    document.getElementById("mvrRate").value);
+
+    let decimal = parseFloat(
+    document.getElementById("decimal").value);
+
+    if(isNaN(rate) || isNaN(decimal)){
+
+        alert("कृपया सभी विवरण भरें");
+        return;
+
+    }
+
+    let total = rate * decimal;
+
+    document.getElementById("result")
+    .innerHTML = `
+
+        <div class="result-badge">
+            Bihar MVR Result
+        </div>
+
+        <div class="result-value">
+            MVR Rate:
+            ₹${rate.toLocaleString()}
+            प्रति Decimal
+        </div>
+
+        <div class="result-value">
+            Area:
+            ${decimal} Decimal
+        </div>
+
+        <div class="result-answer">
+            ₹${total.toLocaleString('en-IN')}
+        </div>
+
+        <br><br>
+
+        <button onclick="copyResult()"
+        class="calculate-btn">
+
+            📋 Copy Result
+
+        </button>
+
+        <br>
+
+        <button onclick="shareWhatsApp()"
+        class="calculate-btn">
+
+            📲 WhatsApp Share
+
+        </button>
+
+    `;
+
+}
+
+
+/* ===== Copy ===== */
+
+function copyResult(){
+
+    navigator.clipboard.writeText(
+    document.getElementById("result").innerText);
+
+    alert("Result Copied");
+
+}
+
+
+/* ===== WhatsApp ===== */
+
+function shareWhatsApp(){
+
+    let text =
+    document.getElementById("result")
+    .innerText;
+
+    window.open(
+    `https://wa.me/?text=${encodeURIComponent(text)}`,
+    "_blank"
+    );
+
+}
+
+
+/* ===== Reset ===== */
+
+function resetDropdowns(){
+
+    office.innerHTML =
+    '<option value="">कार्यालय चुनें</option>';
+
+    circle.innerHTML =
+    '<option value="">सर्किल चुनें</option>';
+
+    thana.innerHTML =
+    '<option value="">थाना चुनें</option>';
+
+    landType.innerHTML =
+    '<option value="">भूमि प्रकार चुनें</option>';
+
+    document.getElementById("mvrRate").value="";
+
+}
+
+
+/* ===== Dark Mode ===== */
+
+function toggleDarkMode(){
+
+    document.body.classList.toggle("dark-mode");
+
+}
+
+
+/* ===== Shortcuts ===== */
+
+const districtEl =
+document.getElementById("district");
+
+const officeEl =
+document.getElementById("office");
+
+const circleEl =
+document.getElementById("circle");
+
+const thanaEl =
+document.getElementById("thana");
+
+const landType =
+document.getElementById("landType");
+
+const office =
+document.getElementById("office");
+
+const circle =
+document.getElementById("circle");
+
+const thana =
+document.getElementById("thana");
+
+
+</script>
+
+</body>
+</html>

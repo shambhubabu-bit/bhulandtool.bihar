@@ -1,0 +1,1847 @@
+/* ===================================
+   eBhulekh Services Premium Theme
+=================================== */
+
+:root{
+
+    /* Primary Brand Colors */
+
+    --primary:#0ea5e9;
+    --secondary:#14b8a6;
+    --accent:#f59e0b;
+
+    /* Background */
+
+    --dark:#071426;
+    --dark-2:#102a43;
+    --light:#f8fafc;
+
+    /* Glass */
+
+    --glass:rgba(255,255,255,.08);
+    --glass-border:rgba(255,255,255,.16);
+
+    /* Shadow */
+
+    --shadow:
+        0 20px 45px rgba(0,0,0,.18);
+
+    --shadow-hover:
+        0 30px 60px rgba(0,0,0,.28);
+
+}
+
+
+/* ======================
+RESET
+====================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    color:white;
+
+    overflow-x:hidden;
+
+    background:
+    linear-gradient(
+        135deg,
+        #071426 0%,
+        #102a43 35%,
+        #0ea5e9 70%,
+        #14b8a6 100%
+    );
+
+    background-size:300% 300%;
+
+    animation:
+    gradientFlow 15s ease infinite;
+
+}
+
+
+/* Animated Gradient */
+
+@keyframes gradientFlow{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+
+}
+
+
+/* ======================
+SCROLLBAR
+====================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#071426;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:
+    linear-gradient(
+        var(--primary),
+        var(--secondary)
+    );
+
+    border-radius:20px;
+
+}
+
+
+/* ======================
+CONTAINER
+====================== */
+
+.container{
+
+    width:90%;
+
+    max-width:1200px;
+
+    margin:auto;
+
+}
+
+
+/* ======================
+COMMON GLASS STYLE
+====================== */
+
+.glass{
+
+    background:var(--glass);
+
+    backdrop-filter:blur(18px);
+
+    border:
+    1px solid var(--glass-border);
+
+    box-shadow:var(--shadow);
+
+}
+
+
+/* ======================
+NAVBAR
+====================== */
+
+.navbar{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    z-index:1000;
+
+    backdrop-filter:blur(22px);
+
+    background:
+    rgba(7,20,38,.78);
+
+    border-bottom:
+    1px solid rgba(255,255,255,.10);
+
+    box-shadow:
+    0 8px 30px rgba(0,0,0,.12);
+
+}
+
+
+.nav-container{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 0;
+
+}
+
+
+.logo{
+
+    text-decoration:none;
+
+    color:white;
+
+    font-size:30px;
+
+    font-weight:800;
+
+    letter-spacing:.5px;
+
+}
+
+
+.logo span{
+
+    color:var(--accent);
+
+}
+
+
+.nav-menu{
+
+    display:flex;
+
+    gap:32px;
+
+    align-items:center;
+
+}
+
+
+.nav-menu a{
+
+    text-decoration:none;
+
+    color:white;
+
+    font-weight:500;
+
+    position:relative;
+
+    transition:.3s;
+
+}
+
+
+.nav-menu a:hover{
+
+    color:var(--accent);
+
+}
+
+
+.nav-menu a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:0;
+
+    height:2px;
+
+    background:var(--accent);
+
+    transition:.3s;
+
+}
+
+
+.nav-menu a:hover::after{
+
+    width:100%;
+
+}
+
+
+/* ======================
+MENU BUTTON
+====================== */
+
+.menu-btn{
+
+    display:none;
+
+    border:none;
+
+    background:none;
+
+    color:white;
+
+    font-size:32px;
+
+    cursor:pointer;
+
+}
+
+
+/* ======================
+THEME TOGGLE
+====================== */
+
+.theme-toggle{
+
+    border:none;
+
+    background:none;
+
+    color:white;
+
+    font-size:24px;
+
+    cursor:pointer;
+
+    margin-left:20px;
+
+}
+
+
+/* ======================
+HERO SECTION
+====================== */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    align-items:center;
+
+    padding-top:120px;
+
+}
+
+
+.hero-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:70px;
+
+    align-items:center;
+
+}
+
+
+.badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:12px 20px;
+
+    border-radius:50px;
+
+    background:
+    rgba(255,255,255,.10);
+
+    border:
+    1px solid rgba(255,255,255,.15);
+
+    backdrop-filter:blur(12px);
+
+    margin-bottom:25px;
+
+}
+
+
+.hero h1{
+
+    font-size:62px;
+
+    font-weight:800;
+
+    line-height:1.2;
+
+    margin-bottom:25px;
+
+}
+
+
+.hero h1 span{
+
+    color:var(--accent);
+
+}
+
+
+.hero p{
+
+    font-size:20px;
+
+    line-height:1.9;
+
+    opacity:.92;
+
+    margin-bottom:40px;
+
+}
+
+
+/* ======================
+BUTTONS
+====================== */
+
+.hero-buttons{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:18px;
+
+}
+
+
+.btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:16px 30px;
+
+    border-radius:16px;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    transition:.35s;
+
+}
+
+
+.primary{
+
+    background:
+    linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    color:white;
+
+    box-shadow:
+    0 10px 30px rgba(14,165,233,.35);
+
+}
+
+
+.primary:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+    0 15px 40px rgba(20,184,166,.45);
+
+}
+
+
+.secondary{
+
+    background:white;
+
+    color:var(--dark);
+
+}
+
+
+.secondary:hover{
+
+    transform:translateY(-5px);
+
+}
+
+
+.outline{
+
+    border:
+    1px solid rgba(255,255,255,.25);
+
+    color:white;
+
+}
+
+
+.outline:hover{
+
+    background:
+    rgba(255,255,255,.12);
+
+    transform:translateY(-5px);
+
+}
+
+
+/* ======================
+HERO CARD
+====================== */
+
+.glass-card{
+
+    background:var(--glass);
+
+    backdrop-filter:blur(22px);
+
+    border:
+    1px solid var(--glass-border);
+
+    border-radius:32px;
+
+    padding:45px;
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.18),
+        inset 0 1px 1px rgba(255,255,255,.15);
+
+}
+
+
+.mini-title{
+
+    font-size:26px;
+
+    font-weight:700;
+
+    margin-bottom:25px;
+
+}
+
+
+.glass-card ul{
+
+    list-style:none;
+
+}
+
+
+.glass-card li{
+
+    padding:18px 0;
+
+    border-bottom:
+    1px solid rgba(255,255,255,.10);
+
+    transition:.3s;
+
+}
+
+
+.glass-card li:hover{
+
+    padding-left:10px;
+
+    color:#fde68a;
+
+}
+
+
+/* ======================
+RESPONSIVE
+====================== */
+
+@media(max-width:992px){
+
+    .hero-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+
+@media(max-width:768px){
+
+    .hero{
+
+        padding-top:110px;
+
+    }
+
+    .hero h1{
+
+        font-size:40px;
+
+    }
+
+    .hero p{
+
+        font-size:16px;
+
+    }
+
+    .nav-menu{
+
+        position:absolute;
+
+        top:100%;
+
+        left:0;
+
+        width:100%;
+
+        flex-direction:column;
+
+        gap:25px;
+
+        padding:30px;
+
+        background:#071426;
+
+        display:none;
+
+    }
+
+    .nav-menu.active{
+
+        display:flex;
+
+    }
+
+    .menu-btn{
+
+        display:block;
+
+    }
+
+}
+/* ===================================
+SECTION HEADER
+=================================== */
+
+.section-header{
+
+    text-align:center;
+
+    margin-bottom:70px;
+
+}
+
+.section-badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:12px 24px;
+
+    border-radius:50px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    backdrop-filter:blur(15px);
+
+    margin-bottom:25px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:#fde68a;
+
+}
+
+.section-header h2{
+
+    font-size:48px;
+
+    font-weight:800;
+
+    margin-bottom:20px;
+
+}
+
+.section-header p{
+
+    max-width:750px;
+
+    margin:auto;
+
+    line-height:1.9;
+
+    opacity:.9;
+
+    font-size:18px;
+
+}
+
+
+/* ===================================
+POPULAR TOOLS SECTION
+=================================== */
+
+.tools-section{
+
+    padding:120px 0;
+
+}
+
+.tools-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+
+}
+
+
+/* ===================================
+PREMIUM TOOL CARDS
+=================================== */
+
+.tool-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    text-decoration:none;
+
+    color:white;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:30px;
+
+    padding:40px 30px;
+
+    transition:.4s;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.18);
+
+}
+
+
+/* Top Gradient Strip */
+
+.tool-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:5px;
+
+    background:
+    linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary),
+        var(--accent)
+    );
+
+}
+
+
+.tool-card:hover{
+
+    transform:
+    translateY(-12px);
+
+    background:
+    rgba(255,255,255,.12);
+
+    box-shadow:
+    0 30px 60px rgba(0,0,0,.25);
+
+}
+
+
+/* Tool Icon */
+
+.tool-icon{
+
+    width:80px;
+
+    height:80px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:38px;
+
+    border-radius:22px;
+
+    margin-bottom:25px;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(14,165,233,.25),
+        rgba(20,184,166,.25)
+    );
+
+}
+
+
+/* Tool Text */
+
+.tool-card h3{
+
+    font-size:24px;
+
+    font-weight:700;
+
+    margin-bottom:15px;
+
+}
+
+.tool-card p{
+
+    line-height:1.8;
+
+    opacity:.92;
+
+}
+
+
+/* ===================================
+ADSENSE SAFE BLOCK
+=================================== */
+
+.adsense-placeholder{
+
+    margin-top:70px;
+
+    height:120px;
+
+    border-radius:24px;
+
+    border:
+    2px dashed rgba(255,255,255,.18);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+    rgba(255,255,255,.05);
+
+}
+
+.adsense-placeholder span{
+
+    opacity:.75;
+
+}
+
+
+/* ===================================
+MVR SECTION
+=================================== */
+
+.mvr-section{
+
+    padding:120px 0;
+
+}
+
+.mvr-search-box{
+
+    background:
+    rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:35px;
+
+    padding:45px;
+
+    border:
+    1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+    0 25px 50px rgba(0,0,0,.18);
+
+}
+
+.search-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:20px;
+
+}
+
+
+/* Input Group */
+
+.form-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.form-group label{
+
+    margin-bottom:12px;
+
+    font-weight:600;
+
+}
+
+.form-group select{
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:
+    rgba(255,255,255,.95);
+
+    font-size:15px;
+
+    color:#0f172a;
+
+    outline:none;
+
+    transition:.3s;
+
+}
+
+.form-group select:focus{
+
+    box-shadow:
+    0 0 0 4px rgba(14,165,233,.25);
+
+}
+
+.button-group{
+
+    justify-content:flex-end;
+
+}
+
+.search-btn{
+
+    width:100%;
+
+    margin-top:auto;
+
+}
+
+
+/* ===================================
+MARKETPLACE
+=================================== */
+
+.marketplace-section{
+
+    padding:120px 0;
+
+}
+
+.marketplace-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(260px,1fr));
+
+    gap:30px;
+
+}
+
+
+/* Premium Marketplace Cards */
+
+.market-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    text-decoration:none;
+
+    color:white;
+
+    background:
+    rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border:
+    1px solid rgba(255,255,255,.15);
+
+    border-radius:30px;
+
+    padding:40px 35px;
+
+    transition:.4s;
+
+}
+
+
+/* Accent Top Line */
+
+.market-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:5px;
+
+    background:
+    linear-gradient(
+        90deg,
+        var(--accent),
+        var(--secondary)
+    );
+
+}
+
+
+.market-card:hover{
+
+    transform:
+    translateY(-12px);
+
+    background:
+    rgba(255,255,255,.12);
+
+    box-shadow:
+    0 30px 60px rgba(0,0,0,.25);
+
+}
+
+
+/* Marketplace Icons */
+
+.market-icon{
+
+    width:85px;
+
+    height:85px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:42px;
+
+    border-radius:24px;
+
+    margin-bottom:25px;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(245,158,11,.22),
+        rgba(20,184,166,.22)
+    );
+
+}
+
+.market-card h3{
+
+    font-size:24px;
+
+    font-weight:700;
+
+    margin-bottom:15px;
+
+}
+
+.market-card p{
+
+    line-height:1.8;
+
+    opacity:.92;
+
+}
+
+
+/* ===================================
+SCROLL REVEAL
+=================================== */
+
+.reveal{
+
+    opacity:0;
+
+    transform:
+    translateY(40px);
+
+    transition:
+    opacity .8s ease,
+    transform .8s ease;
+
+}
+
+.reveal.active{
+
+    opacity:1;
+
+    transform:
+    translateY(0);
+
+}
+
+
+/* ===================================
+RESPONSIVE
+=================================== */
+
+@media(max-width:992px){
+
+    .search-grid{
+
+        grid-template-columns:
+        repeat(2,1fr);
+
+    }
+
+}
+
+
+@media(max-width:768px){
+
+    .tools-section,
+    .mvr-section,
+    .marketplace-section{
+
+        padding:80px 0;
+
+    }
+
+    .section-header h2{
+
+        font-size:34px;
+
+    }
+
+    .section-header p{
+
+        font-size:16px;
+
+    }
+
+    .search-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .mvr-search-box{
+
+        padding:28px;
+
+    }
+
+    .tool-card,
+    .market-card{
+
+        padding:30px 25px;
+
+    }
+
+}
+/* ===================================
+APP DOWNLOAD SECTION
+=================================== */
+
+.download-section{
+
+    padding:120px 0;
+
+}
+
+.download-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+
+}
+
+.download-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    text-align:center;
+
+    padding:40px 35px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    transition:.4s;
+
+}
+
+.download-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:5px;
+
+    background:
+    linear-gradient(
+        90deg,
+        var(--primary),
+        var(--accent)
+    );
+
+}
+
+.download-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:var(--shadow-hover);
+
+}
+
+.download-icon{
+
+    width:90px;
+    height:90px;
+
+    margin:0 auto 25px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:45px;
+
+    border-radius:25px;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(14,165,233,.20),
+        rgba(245,158,11,.20)
+    );
+
+}
+
+.download-card h3{
+
+    font-size:26px;
+
+    margin-bottom:15px;
+
+}
+
+.download-card p{
+
+    line-height:1.8;
+
+    opacity:.92;
+
+    margin-bottom:25px;
+
+}
+
+
+/* QR */
+
+.qr-box{
+
+    width:190px;
+    height:190px;
+
+    margin:25px auto 0;
+
+    border-radius:25px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    background:
+    rgba(255,255,255,.08);
+
+    border:
+    1px dashed rgba(255,255,255,.20);
+
+}
+
+
+/* VERSION */
+
+.version-box{
+
+    margin-top:50px;
+
+    text-align:center;
+
+    padding:35px;
+
+    border-radius:30px;
+
+    background:
+    rgba(255,255,255,.08);
+
+    border:
+    1px solid rgba(255,255,255,.15);
+
+}
+
+.version-box h4{
+
+    color:#fde68a;
+
+    margin-bottom:20px;
+
+}
+
+
+/* ===================================
+FAQ
+=================================== */
+
+.faq-section{
+
+    padding:120px 0;
+
+}
+
+.faq-container{
+
+    max-width:950px;
+
+    margin:auto;
+
+}
+
+.faq-item{
+
+    margin-bottom:20px;
+
+    overflow:hidden;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    transition:all .35s ease;
+
+}
+
+.faq-item:hover{
+
+    transform:translateY(-6px);
+
+    background:rgba(255,255,255,.12);
+
+    box-shadow:
+        0 20px 40px rgba(0,0,0,.20);
+
+    border-color:rgba(245,158,11,.45);
+
+}
+.faq-question{
+
+    width:100%;
+
+    padding:24px 28px;
+
+    border:none;
+
+    background:none;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    text-align:left;
+
+    cursor:pointer;
+
+    transition:all .3s ease;
+
+}
+
+.faq-question:hover{
+
+    color:#fde68a;
+
+    padding-left:38px;
+
+}
+
+.faq-question:hover{
+
+    color:#fde68a;
+
+}
+
+.faq-answer{
+
+    max-height:0;
+
+    overflow:hidden;
+
+    padding:0 28px;
+
+    transition:
+    max-height .35s ease,
+    padding .35s ease;
+
+    line-height:1.8;
+
+    opacity:.92;
+
+}
+
+.faq-answer.open{
+
+    max-height:250px;
+
+    padding:0 28px 28px;
+
+}
+
+
+/* ===================================
+TESTIMONIALS
+=================================== */
+
+.testimonials-section{
+
+    padding:120px 0;
+
+}
+
+.testimonial-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+
+}
+
+.testimonial-card{
+
+    padding:35px;
+
+    border-radius:30px;
+
+    background:
+    rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border:
+    1px solid rgba(255,255,255,.15);
+
+    transition:.4s;
+
+}
+
+.testimonial-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:var(--shadow-hover);
+
+}
+
+.stars{
+
+    font-size:28px;
+
+    color:#fbbf24;
+
+    margin-bottom:20px;
+
+}
+
+.testimonial-card p{
+
+    line-height:1.9;
+
+    margin-bottom:20px;
+
+}
+
+.testimonial-card h4{
+
+    color:#fde68a;
+
+}
+
+
+/* ===================================
+FOOTER
+=================================== */
+
+.footer{
+
+    padding:90px 0 30px;
+
+    background:
+    rgba(0,0,0,.25);
+
+    backdrop-filter:blur(15px);
+
+}
+
+.footer-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:45px;
+
+}
+
+.footer h3{
+
+    color:#fbbf24;
+
+    margin-bottom:20px;
+
+}
+
+.footer h4{
+
+    color:#fde68a;
+
+    margin-bottom:20px;
+
+}
+
+.footer p{
+
+    line-height:1.8;
+
+    opacity:.92;
+
+}
+
+.footer ul{
+
+    list-style:none;
+
+}
+
+.footer li{
+
+    margin-bottom:14px;
+
+}
+
+.footer a{
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+.footer a{
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:all .3s ease;
+
+    display:inline-block;
+
+}
+
+.footer a:hover{
+
+    color:#fbbf24;
+
+    transform:translateX(8px);
+
+    text-shadow:
+        0 0 12px rgba(251,191,36,.45);
+
+}
+
+.footer-bottom{
+
+    margin-top:50px;
+
+    padding-top:25px;
+
+    text-align:center;
+
+    border-top:
+    1px solid rgba(255,255,255,.12);
+
+    opacity:.8;
+
+}
+.footer-grid > div{
+
+    transition:all .35s ease;
+
+    padding:15px;
+
+    border-radius:20px;
+
+}
+
+.footer-grid > div:hover{
+
+    background:rgba(255,255,255,.06);
+
+    transform:translateY(-6px);
+
+}
+.faq-question{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.faq-arrow{
+
+    font-size:24px;
+
+    transition:.3s;
+
+}
+
+.faq-question.active .faq-arrow{
+
+    transform:rotate(45deg);
+
+    color:#fbbf24;
+
+}
+
+
+/* ===================================
+STICKY MOBILE CTA
+=================================== */
+
+.mobile-cta{
+
+    display:none;
+
+    position:fixed;
+
+    left:15px;
+    right:15px;
+    bottom:15px;
+
+    z-index:999;
+
+    padding:18px;
+
+    text-align:center;
+
+    text-decoration:none;
+
+    font-weight:700;
+
+    color:white;
+
+    border-radius:20px;
+
+    background:
+    linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    box-shadow:
+    0 15px 35px rgba(14,165,233,.35);
+
+}
+
+.mobile-cta:hover{
+
+    transform:translateY(-3px);
+
+}
+
+
+/* ===================================
+DARK MODE
+=================================== */
+
+.dark-mode{
+
+    background:
+    linear-gradient(
+        135deg,
+        #020617,
+        #071426,
+        #102a43
+    );
+
+}
+
+.dark-mode .navbar{
+
+    background:
+    rgba(2,6,23,.85);
+
+}
+
+.dark-mode .glass-card,
+.dark-mode .tool-card,
+.dark-mode .market-card,
+.dark-mode .download-card,
+.dark-mode .faq-item,
+.dark-mode .testimonial-card{
+
+    background:
+    rgba(255,255,255,.05);
+
+}
+
+
+/* ===================================
+RESPONSIVE
+=================================== */
+
+@media(max-width:768px){
+
+    .download-section,
+    .faq-section,
+    .testimonials-section{
+
+        padding:80px 0;
+
+    }
+
+    .download-card,
+    .testimonial-card{
+
+        padding:30px 25px;
+
+    }
+
+    .faq-question{
+
+        font-size:16px;
+
+        padding:20px;
+
+    }
+
+    .faq-answer.open{
+
+        padding:0 20px 20px;
+
+    }
+
+    .mobile-cta{
+
+        display:block;
+
+    }
+
+}
